@@ -1,0 +1,255 @@
+college,course,entry_exam,category,min_marks_pct,cutoff_score,cutoff_type,year,data_source
+RV College of Engineering,B.E. CSE,KCET,GM,45,6429,rank,2025,real
+RV College of Engineering,B.E. CSE,KCET,OBC,45,9200,rank,2025,estimated
+RV College of Engineering,B.E. CSE,KCET,SC,40,15800,rank,2025,estimated
+RV College of Engineering,B.E. CSE,KCET,ST,40,22000,rank,2025,estimated
+RV College of Engineering,B.E. CSE,KCET,Rural,45,8500,rank,2025,estimated
+RV College of Engineering,B.E. CSE,COMEDK,GM,45,6429,rank,2025,real
+M S Ramaiah Institute of Technology,B.E. CSE,KCET,GM,45,3422,rank,2025,real
+M S Ramaiah Institute of Technology,B.E. CSE,KCET,OBC,45,5200,rank,2025,estimated
+M S Ramaiah Institute of Technology,B.E. CSE,KCET,SC,40,9800,rank,2025,estimated
+M S Ramaiah Institute of Technology,B.E. CSE,KCET,ST,40,14500,rank,2025,estimated
+M S Ramaiah Institute of Technology,B.E. CSE,KCET,Rural,45,4600,rank,2025,estimated
+M S Ramaiah Institute of Technology,B.E. CSE,COMEDK,GM,45,3422,rank,2025,real
+JSS Science and Technology University,B.E. CSE,KCET,GM,45,2384,rank,2025,real
+JSS Science and Technology University,B.E. CSE,KCET,OBC,45,3800,rank,2025,estimated
+JSS Science and Technology University,B.E. CSE,KCET,SC,40,7200,rank,2025,estimated
+JSS Science and Technology University,B.E. CSE,KCET,ST,40,11000,rank,2025,estimated
+JSS Science and Technology University,B.E. CSE,KCET,Rural,45,3200,rank,2025,estimated
+JSS Science and Technology University,B.E. CSE,COMEDK,GM,45,2384,rank,2025,real
+BMS College of Engineering,B.E. CSE,KCET,GM,45,5800,rank,2025,estimated
+BMS College of Engineering,B.E. CSE,KCET,OBC,45,8400,rank,2025,estimated
+BMS College of Engineering,B.E. CSE,KCET,SC,40,14500,rank,2025,estimated
+BMS College of Engineering,B.E. CSE,KCET,ST,40,20000,rank,2025,estimated
+BMS College of Engineering,B.E. CSE,KCET,Rural,45,7800,rank,2025,estimated
+BMS College of Engineering,B.E. CSE,COMEDK,GM,45,5800,rank,2025,estimated
+Dayananda Sagar College of Engineering,B.E. CSE,KCET,GM,45,12500,rank,2025,estimated
+Dayananda Sagar College of Engineering,B.E. CSE,KCET,OBC,45,17000,rank,2025,estimated
+Dayananda Sagar College of Engineering,B.E. CSE,KCET,SC,40,27000,rank,2025,estimated
+Dayananda Sagar College of Engineering,B.E. CSE,KCET,Rural,45,16000,rank,2025,estimated
+Dayananda Sagar College of Engineering,B.E. CSE,COMEDK,GM,45,12500,rank,2025,estimated
+Siddaganga Institute of Technology,B.E. CSE,KCET,GM,45,9500,rank,2025,estimated
+Siddaganga Institute of Technology,B.E. CSE,KCET,OBC,45,13500,rank,2025,estimated
+Siddaganga Institute of Technology,B.E. CSE,KCET,SC,40,22000,rank,2025,estimated
+Siddaganga Institute of Technology,B.E. CSE,KCET,Rural,45,12000,rank,2025,estimated
+Siddaganga Institute of Technology,B.E. CSE,COMEDK,GM,45,9500,rank,2025,estimated
+KLE Technological University,B.E. CSE,KCET,GM,45,11000,rank,2025,estimated
+KLE Technological University,B.E. CSE,KCET,OBC,45,15500,rank,2025,estimated
+KLE Technological University,B.E. CSE,KCET,SC,40,24000,rank,2025,estimated
+KLE Technological University,B.E. CSE,KCET,Rural,45,14000,rank,2025,estimated
+Nitte Meenakshi Institute of Technology,B.E. ECE,KCET,GM,45,18000,rank,2025,estimated
+Nitte Meenakshi Institute of Technology,B.E. ECE,KCET,OBC,45,25000,rank,2025,estimated
+Nitte Meenakshi Institute of Technology,B.E. ECE,KCET,SC,40,40000,rank,2025,estimated
+Nitte Meenakshi Institute of Technology,B.E. ECE,KCET,Rural,45,22000,rank,2025,estimated
+RNS Institute of Technology,B.E. Mechanical,KCET,GM,45,28000,rank,2025,estimated
+RNS Institute of Technology,B.E. Mechanical,KCET,OBC,45,40000,rank,2025,estimated
+RNS Institute of Technology,B.E. Mechanical,KCET,SC,40,58000,rank,2025,estimated
+RNS Institute of Technology,B.E. Mechanical,KCET,Rural,45,35000,rank,2025,estimated
+BNM Institute of Technology,B.E. Civil,KCET,GM,45,35000,rank,2025,estimated
+BNM Institute of Technology,B.E. Civil,KCET,OBC,45,48000,rank,2025,estimated
+BNM Institute of Technology,B.E. Civil,KCET,SC,40,70000,rank,2025,estimated
+BNM Institute of Technology,B.E. Civil,KCET,Rural,45,44000,rank,2025,estimated
+Reva University,B.E. AI&DS,COMEDK,GM,45,8000,rank,2025,estimated
+Malnad College of Engineering,B.E. ECE,KCET,GM,45,32000,rank,2025,estimated
+Malnad College of Engineering,B.E. ECE,KCET,OBC,45,45000,rank,2025,estimated
+Malnad College of Engineering,B.E. ECE,KCET,SC,40,65000,rank,2025,estimated
+Malnad College of Engineering,B.E. ECE,KCET,Rural,45,40000,rank,2025,estimated
+New Horizon College of Engineering,B.E. ISE,KCET,GM,45,22000,rank,2025,estimated
+New Horizon College of Engineering,B.E. ISE,KCET,OBC,45,31000,rank,2025,estimated
+New Horizon College of Engineering,B.E. ISE,KCET,SC,40,50000,rank,2025,estimated
+New Horizon College of Engineering,B.E. ISE,KCET,Rural,45,28000,rank,2025,estimated
+Manipal Institute of Technology,B.Tech CSE,MET,GM,60,5000,rank,2025,estimated
+BMS College of Engineering,B.E. AI&ML,KCET,GM,45,7200,rank,2025,estimated
+BMS College of Engineering,B.E. AI&ML,KCET,OBC,45,10500,rank,2025,estimated
+BMS College of Engineering,B.E. AI&ML,KCET,SC,40,18000,rank,2025,estimated
+BMS College of Engineering,B.E. AI&ML,KCET,Rural,45,9000,rank,2025,estimated
+Dayananda Sagar College of Engineering,B.E. Mechanical,KCET,GM,45,30000,rank,2025,estimated
+Dayananda Sagar College of Engineering,B.E. Mechanical,KCET,OBC,45,42000,rank,2025,estimated
+Dayananda Sagar College of Engineering,B.E. Mechanical,KCET,SC,40,65000,rank,2025,estimated
+Dayananda Sagar College of Engineering,B.E. Mechanical,KCET,Rural,45,38000,rank,2025,estimated
+Kasturba Medical College,MBBS,NEET,GM,50,550,marks,2025,estimated
+Kasturba Medical College,MBBS,NEET,OBC,45,480,marks,2025,estimated
+Kasturba Medical College,MBBS,NEET,SC,40,380,marks,2025,estimated
+Kasturba Medical College,MBBS,NEET,ST,40,320,marks,2025,estimated
+Kasturba Medical College,MBBS,NEET,Rural,45,500,marks,2025,estimated
+M S Ramaiah Medical College,MBBS,NEET,GM,50,520,marks,2025,estimated
+M S Ramaiah Medical College,MBBS,NEET,OBC,45,450,marks,2025,estimated
+M S Ramaiah Medical College,MBBS,NEET,SC,40,360,marks,2025,estimated
+M S Ramaiah Medical College,MBBS,NEET,ST,40,300,marks,2025,estimated
+M S Ramaiah Medical College,MBBS,NEET,Rural,45,470,marks,2025,estimated
+JSS Medical College,MBBS,NEET,GM,50,510,marks,2025,estimated
+JSS Medical College,MBBS,NEET,OBC,45,440,marks,2025,estimated
+JSS Medical College,MBBS,NEET,SC,40,350,marks,2025,estimated
+JSS Medical College,MBBS,NEET,ST,40,290,marks,2025,estimated
+St. John's Medical College,MBBS,NEET,GM,50,540,marks,2025,estimated
+St. John's Medical College,MBBS,NEET,OBC,45,470,marks,2025,estimated
+St. John's Medical College,MBBS,NEET,SC,40,370,marks,2025,estimated
+Vydehi Institute of Medical Sciences,MBBS,NEET,GM,50,480,marks,2025,estimated
+Vydehi Institute of Medical Sciences,MBBS,NEET,OBC,45,420,marks,2025,estimated
+Vydehi Institute of Medical Sciences,MBBS,NEET,SC,40,340,marks,2025,estimated
+Sapthagiri Institute of Medical Sciences,MBBS,NEET,GM,50,460,marks,2025,estimated
+Sapthagiri Institute of Medical Sciences,MBBS,NEET,OBC,45,400,marks,2025,estimated
+Sapthagiri Institute of Medical Sciences,MBBS,NEET,SC,40,320,marks,2025,estimated
+Kidwai Memorial Institute of Oncology,MBBS,NEET,GM,50,580,marks,2025,estimated
+Kidwai Memorial Institute of Oncology,MBBS,NEET,OBC,45,510,marks,2025,estimated
+Kidwai Memorial Institute of Oncology,MBBS,NEET,SC,40,420,marks,2025,estimated
+Kidwai Memorial Institute of Oncology,MBBS,NEET,ST,40,360,marks,2025,estimated
+Kidwai Memorial Institute of Oncology,MBBS,NEET,Rural,45,540,marks,2025,estimated
+Bangalore Medical College and RI,MBBS,NEET,GM,50,570,marks,2025,estimated
+Bangalore Medical College and RI,MBBS,NEET,OBC,45,500,marks,2025,estimated
+Bangalore Medical College and RI,MBBS,NEET,SC,40,410,marks,2025,estimated
+Bangalore Medical College and RI,MBBS,NEET,ST,40,350,marks,2025,estimated
+Bangalore Medical College and RI,MBBS,NEET,Rural,45,520,marks,2025,estimated
+Kasturba Medical College,BDS,NEET,GM,45,320,marks,2025,estimated
+Kasturba Medical College,BDS,NEET,OBC,40,270,marks,2025,estimated
+Kasturba Medical College,BDS,NEET,SC,40,210,marks,2025,estimated
+JSS Dental College,BDS,NEET,GM,45,300,marks,2025,estimated
+JSS Dental College,BDS,NEET,OBC,40,255,marks,2025,estimated
+JSS Dental College,BDS,NEET,SC,40,200,marks,2025,estimated
+Rajiv Gandhi University of Health Sciences,BDS,NEET,GM,45,290,marks,2025,estimated
+Rajiv Gandhi University of Health Sciences,BDS,NEET,OBC,40,245,marks,2025,estimated
+Manipal College of Pharmaceutical Sciences,B.Pharm,NEET,GM,45,250,marks,2025,estimated
+Manipal College of Pharmaceutical Sciences,B.Pharm,NEET,OBC,40,210,marks,2025,estimated
+Manipal College of Pharmaceutical Sciences,B.Pharm,NEET,SC,40,165,marks,2025,estimated
+JSS College of Pharmacy,B.Pharm,NEET,GM,45,230,marks,2025,estimated
+JSS College of Pharmacy,B.Pharm,NEET,OBC,40,195,marks,2025,estimated
+JSS College of Pharmacy,B.Pharm,NEET,SC,40,150,marks,2025,estimated
+Srinivas College of Pharmacy,B.Pharm,State CET,GM,45,40,percentile,2025,estimated
+Srinivas College of Pharmacy,B.Pharm,State CET,OBC,40,30,percentile,2025,estimated
+Al-Ameen College of Pharmacy,B.Pharm,State CET,GM,45,38,percentile,2025,estimated
+Al-Ameen College of Pharmacy,B.Pharm,State CET,OBC,40,28,percentile,2025,estimated
+REVA University Pharmacy,B.Pharm,REVASAT,GM,45,50,percentile,2025,estimated
+KLE College of Pharmacy,B.Pharm,State CET,GM,45,35,percentile,2025,estimated
+KLE College of Pharmacy,B.Pharm,State CET,OBC,40,25,percentile,2025,estimated
+National Law School of India University,B.A. LL.B,CLAT,GM,45,95,marks,2025,estimated
+National Law School of India University,B.A. LL.B,CLAT,OBC,45,88,marks,2025,estimated
+National Law School of India University,B.A. LL.B,CLAT,SC,40,78,marks,2025,estimated
+National Law School of India University,B.A. LL.B,CLAT,ST,40,70,marks,2025,estimated
+Karnataka State Law University,B.A. LL.B,KLEAT,GM,45,55,marks,2025,estimated
+Karnataka State Law University,B.A. LL.B,KLEAT,OBC,45,46,marks,2025,estimated
+Karnataka State Law University,B.A. LL.B,KLEAT,SC,40,38,marks,2025,estimated
+Karnataka State Law University,B.A. LL.B,KLEAT,ST,40,30,marks,2025,estimated
+Karnataka State Law University,B.A. LL.B,KLEAT,Rural,45,48,marks,2025,estimated
+Christ University,B.A. LL.B,CUET,GM,45,70,marks,2025,estimated
+Christ University,B.A. LL.B,CUET,OBC,45,60,marks,2025,estimated
+Christ University,B.A. LL.B,CUET,SC,40,50,marks,2025,estimated
+Symbiosis Law School,B.A. LL.B,SLAT,GM,45,78,marks,2025,estimated
+Symbiosis Law School,B.A. LL.B,SLAT,OBC,45,68,marks,2025,estimated
+Dayananda Sagar University Law,B.B.A. LL.B,Merit,GM,45,65,marks,2025,estimated
+Dayananda Sagar University Law,B.B.A. LL.B,Merit,OBC,45,55,marks,2025,estimated
+JSS Law College,B.A. LL.B,KLEAT,GM,45,45,marks,2025,estimated
+JSS Law College,B.A. LL.B,KLEAT,OBC,40,38,marks,2025,estimated
+Manipal University Law School,B.A. LL.B,MET,GM,45,72,marks,2025,estimated
+Manipal University Law School,B.A. LL.B,MET,OBC,45,62,marks,2025,estimated
+College of Nursing NIMHANS,B.Sc Nursing,NEET,GM,45,180,marks,2025,estimated
+College of Nursing NIMHANS,B.Sc Nursing,NEET,OBC,40,150,marks,2025,estimated
+College of Nursing NIMHANS,B.Sc Nursing,NEET,SC,40,120,marks,2025,estimated
+College of Nursing NIMHANS,B.Sc Nursing,NEET,Rural,45,160,marks,2025,estimated
+Manipal College of Nursing,B.Sc Nursing,MET,GM,45,60,percentile,2025,estimated
+Manipal College of Nursing,B.Sc Nursing,MET,OBC,40,50,percentile,2025,estimated
+Manipal College of Nursing,B.Sc Nursing,MET,SC,40,38,percentile,2025,estimated
+JSS College of Nursing,B.Sc Nursing,State CET,GM,45,55,percentile,2025,estimated
+JSS College of Nursing,B.Sc Nursing,State CET,OBC,40,45,percentile,2025,estimated
+JSS College of Nursing,B.Sc Nursing,State CET,SC,40,35,percentile,2025,estimated
+JSS College of Nursing,B.Sc Nursing,State CET,Rural,45,48,percentile,2025,estimated
+Srinivas College of Nursing,B.Sc Nursing,State CET,GM,45,50,percentile,2025,estimated
+Srinivas College of Nursing,B.Sc Nursing,State CET,OBC,40,40,percentile,2025,estimated
+KLE Institute of Nursing Sciences,B.Sc Nursing,State CET,GM,45,48,percentile,2025,estimated
+KLE Institute of Nursing Sciences,B.Sc Nursing,State CET,OBC,40,38,percentile,2025,estimated
+KLE Institute of Nursing Sciences,B.Sc Nursing,State CET,Rural,45,42,percentile,2025,estimated
+Bangalore Baptist Hospital School of Nursing,B.Sc Nursing,Merit,GM,45,55,marks_pct,2025,estimated
+St. Martha's Hospital School of Nursing,B.Sc Nursing,Merit,GM,45,50,marks_pct,2025,estimated
+Christ University,BCA,CUET,GM,45,75,marks,2025,estimated
+Christ University,BCA,CUET,OBC,45,65,marks,2025,estimated
+Christ University,BCA,CUET,SC,40,55,marks,2025,estimated
+PES University,BCA,PESSAT,GM,45,68,marks,2025,estimated
+PES University,BCA,PESSAT,OBC,45,58,marks,2025,estimated
+Bangalore University,BCA,Merit,GM,40,55,marks_pct,2025,estimated
+Bangalore University,BCA,Merit,OBC,40,45,marks_pct,2025,estimated
+Bangalore University,BCA,Merit,SC,35,35,marks_pct,2025,estimated
+Bangalore University,BCA,Merit,Rural,40,48,marks_pct,2025,estimated
+Jain University,BCA,JSAT,GM,45,65,marks,2025,estimated
+Jain University,BCA,JSAT,OBC,45,55,marks,2025,estimated
+MS Ramaiah College of Arts Science and Commerce,BCA,Merit,GM,45,60,marks_pct,2025,estimated
+MS Ramaiah College of Arts Science and Commerce,BCA,Merit,OBC,40,50,marks_pct,2025,estimated
+REVA University,BCA,REVASAT,GM,45,58,marks,2025,estimated
+Kristu Jayanti College,BCA,Merit,GM,45,55,marks_pct,2025,estimated
+Kristu Jayanti College,BCA,Merit,OBC,40,45,marks_pct,2025,estimated
+Christ University,B.Sc Computer Science,CUET,GM,45,78,marks,2025,estimated
+Christ University,B.Sc Computer Science,CUET,OBC,45,68,marks,2025,estimated
+Bangalore University,B.Sc Physics,Merit,GM,40,45,marks_pct,2025,estimated
+Bangalore University,B.Sc Physics,Merit,OBC,35,38,marks_pct,2025,estimated
+Bangalore University,B.Sc Physics,Merit,Rural,40,40,marks_pct,2025,estimated
+St. Joseph's University,B.Sc Chemistry,Merit,GM,45,55,marks_pct,2025,estimated
+St. Joseph's University,B.Sc Chemistry,Merit,OBC,40,45,marks_pct,2025,estimated
+Presidency University,B.Sc Biotechnology,Merit,GM,45,58,marks_pct,2025,estimated
+Presidency University,B.Sc Biotechnology,Merit,OBC,40,48,marks_pct,2025,estimated
+Jain University,B.Sc Data Science,JSAT,GM,45,68,marks,2025,estimated
+Jain University,B.Sc Data Science,JSAT,OBC,45,58,marks,2025,estimated
+REVA University,B.Sc Computer Science,REVASAT,GM,45,55,marks,2025,estimated
+Mount Carmel College,B.Sc Microbiology,Merit,GM,45,52,marks_pct,2025,estimated
+Mount Carmel College,B.Sc Microbiology,Merit,OBC,40,42,marks_pct,2025,estimated
+Christ University,BBA,CUET,GM,45,75,marks,2025,estimated
+Christ University,BBA,CUET,OBC,45,65,marks,2025,estimated
+Christ University,BBA,CUET,SC,40,55,marks,2025,estimated
+Jain University,BBA,JSAT,GM,45,68,marks,2025,estimated
+Jain University,BBA,JSAT,OBC,45,58,marks,2025,estimated
+PES University,BBA,PESSAT,GM,45,72,marks,2025,estimated
+PES University,BBA,PESSAT,OBC,45,62,marks,2025,estimated
+REVA University,BBA,REVASAT,GM,45,60,marks,2025,estimated
+Presidency University,BBA,Merit,GM,45,58,marks_pct,2025,estimated
+Kristu Jayanti College,BBA,Merit,GM,45,55,marks_pct,2025,estimated
+Kristu Jayanti College,BBA,Merit,OBC,40,45,marks_pct,2025,estimated
+Garden City University,BBA,Merit,GM,40,50,marks_pct,2025,estimated
+Garden City University,BBA,Merit,OBC,35,40,marks_pct,2025,estimated
+St. Joseph's College of Commerce,B.Com (Honours),Merit,GM,45,82,marks_pct,2025,estimated
+St. Joseph's College of Commerce,B.Com (Honours),Merit,OBC,45,72,marks_pct,2025,estimated
+St. Joseph's College of Commerce,B.Com (Honours),Merit,SC,40,62,marks_pct,2025,estimated
+St. Joseph's College of Commerce,B.Com (Honours),Merit,Rural,45,75,marks_pct,2025,estimated
+Christ University,B.Com (Hons),CUET,GM,45,78,marks,2025,estimated
+Christ University,B.Com (Hons),CUET,OBC,45,68,marks,2025,estimated
+Christ University,B.Com (Hons),CUET,SC,40,58,marks,2025,estimated
+Bangalore University,B.Com,Merit,GM,40,45,marks_pct,2025,estimated
+Bangalore University,B.Com,Merit,OBC,35,38,marks_pct,2025,estimated
+Bangalore University,B.Com,Merit,SC,30,28,marks_pct,2025,estimated
+Bangalore University,B.Com,Merit,Rural,40,40,marks_pct,2025,estimated
+Jain University,B.Com (Finance),JSAT,GM,45,68,marks,2025,estimated
+Jain University,B.Com (Finance),JSAT,OBC,45,58,marks,2025,estimated
+MS Ramaiah College of Arts Science and Commerce,B.Com,Merit,GM,45,65,marks_pct,2025,estimated
+MS Ramaiah College of Arts Science and Commerce,B.Com,Merit,OBC,40,55,marks_pct,2025,estimated
+Mount Carmel College,B.Com,Merit,GM,45,60,marks_pct,2025,estimated
+REVA University,B.Com (Analytics),REVASAT,GM,45,58,marks,2025,estimated
+Bengaluru Central University,B.Com,Merit,GM,40,42,marks_pct,2025,estimated
+Bengaluru Central University,B.Com,Merit,OBC,35,35,marks_pct,2025,estimated
+Bengaluru Central University,B.Com,Merit,Rural,40,38,marks_pct,2025,estimated
+Christ University,B.A. Psychology,CUET,GM,45,75,marks,2025,estimated
+Christ University,B.A. Psychology,CUET,OBC,45,65,marks,2025,estimated
+Christ University,B.A. Psychology,CUET,SC,40,55,marks,2025,estimated
+St. Joseph's University,B.A. English Literature,Merit,GM,45,68,marks_pct,2025,estimated
+St. Joseph's University,B.A. English Literature,Merit,OBC,40,58,marks_pct,2025,estimated
+Bangalore University,B.A. History,Merit,GM,35,38,marks_pct,2025,estimated
+Bangalore University,B.A. History,Merit,OBC,30,30,marks_pct,2025,estimated
+Bangalore University,B.A. History,Merit,Rural,35,34,marks_pct,2025,estimated
+Jain University,B.A. Journalism & Mass Comm,JSAT,GM,45,65,marks,2025,estimated
+Jain University,B.A. Journalism & Mass Comm,JSAT,OBC,45,55,marks,2025,estimated
+REVA University,B.A. Political Science,REVASAT,GM,40,52,marks,2025,estimated
+Mount Carmel College,B.A. Sociology,Merit,GM,40,50,marks_pct,2025,estimated
+Mount Carmel College,B.A. Sociology,Merit,OBC,35,42,marks_pct,2025,estimated
+Kristu Jayanti College,B.A. Economics,Merit,GM,45,60,marks_pct,2025,estimated
+Kristu Jayanti College,B.A. Economics,Merit,OBC,40,50,marks_pct,2025,estimated
+School of Architecture CEPT,B.Arch,NATA,GM,50,110,marks,2025,estimated
+School of Architecture CEPT,B.Arch,NATA,OBC,45,95,marks,2025,estimated
+School of Architecture CEPT,B.Arch,NATA,SC,40,80,marks,2025,estimated
+BMS College of Architecture,B.Arch,NATA,GM,50,95,marks,2025,estimated
+BMS College of Architecture,B.Arch,NATA,OBC,45,82,marks,2025,estimated
+BMS College of Architecture,B.Arch,NATA,SC,40,68,marks,2025,estimated
+MS Ramaiah School of Advanced Studies,B.Arch,NATA,GM,50,98,marks,2025,estimated
+MS Ramaiah School of Advanced Studies,B.Arch,NATA,OBC,45,85,marks,2025,estimated
+MS Ramaiah School of Advanced Studies,B.Arch,NATA,SC,40,70,marks,2025,estimated
+Manipal School of Architecture,B.Arch,NATA,GM,50,100,marks,2025,estimated
+Manipal School of Architecture,B.Arch,NATA,OBC,45,87,marks,2025,estimated
+RV School of Architecture,B.Arch,NATA,GM,50,93,marks,2025,estimated
+RV School of Architecture,B.Arch,NATA,OBC,45,80,marks,2025,estimated
+RV School of Architecture,B.Arch,NATA,SC,40,65,marks,2025,estimated
+Jain University School of Architecture,B.Arch,NATA,GM,50,88,marks,2025,estimated
+Jain University School of Architecture,B.Arch,NATA,OBC,45,75,marks,2025,estimated

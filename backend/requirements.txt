@@ -1,0 +1,6 @@
+fastapi==0.115.0
+uvicorn==0.30.6
+pydantic==2.9.2
+requests==2.32.3
+# AI layer uses the free Google Gemini REST API via requests (no SDK needed).
+# Get a free key at: https://aistudio.google.com/app/apikey

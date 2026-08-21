@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>CollegeCompass</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #12213A;
+    --ink-soft: #1B2E4E;
+    --paper: #F4F1EA;
+    --gold: #E8A33D;
+    --safe: #5FA777;
+    --moderate: #E0A93E;
+    --ambitious: #D9694F;
+    --line: rgba(244,241,234,0.14);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: 'Inter', sans-serif; min-height: 100vh; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 700; margin: 0; }
+  .shell { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+  header h1 { font-size: 30px; letter-spacing: -0.5px; }
+  header .tag { font-size: 13px; opacity: 0.6; letter-spacing: 0.04em; text-transform: uppercase; }
+  nav { display: flex; gap: 4px; margin: 28px 0; }
+  nav button {
+    background: transparent; border: 1px solid var(--line); color: var(--paper);
+    padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 14px; font-family: inherit;
+    opacity: 0.6; transition: all 0.15s;
+  }
+  nav button.active { background: var(--gold); color: var(--ink); opacity: 1; border-color: var(--gold); font-weight: 600; }
+  nav button:hover { opacity: 1; }
+  .card { background: var(--ink-soft); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+  label { display: block; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.55; margin-bottom: 6px; }
+  input[type=number], input[type=text], select {
+    width: 100%; background: var(--ink); border: 1px solid var(--line); color: var(--paper);
+    padding: 11px 12px; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 15px;
+    outline: none; transition: border-color 0.15s;
+  }
+  input[type=number]:focus, input[type=text]:focus, select:focus { border-color: var(--gold); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 13.5px;
+    user-select: none; transition: all .12s;
+  }
+  .chip.on { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 600; }
+  .submit-row { margin-top: 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  button.primary {
+    background: var(--gold); color: var(--ink); border: none; padding: 13px 26px; border-radius: 8px;
+    font-weight: 700; font-size: 15px; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.15s;
+  }
+  button.primary:hover { opacity: 0.88; }
+  button.primary:disabled { opacity: 0.5; cursor: default; }
+  button.secondary {
+    background: transparent; color: var(--paper); border: 1px solid var(--line); padding: 10px 18px; border-radius: 8px;
+    font-weight: 600; font-size: 13.5px; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s;
+  }
+  button.secondary:hover { border-color: var(--gold); color: var(--gold); }
+  button.secondary:disabled { opacity: 0.4; cursor: default; }
+
+  /* Ladder */
+  .ladder-wrap { margin-top: 34px; }
+  .ladder-item {
+    display: grid; grid-template-columns: 24px 1fr 200px 100px; gap: 14px;
+    align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .ladder-item:last-child { border-bottom: none; }
+  .ladder-college { font-weight: 600; font-size: 15px; }
+  .ladder-sub { font-size: 12.5px; opacity: 0.6; margin-top: 2px; }
+  .ladder-track { position: relative; height: 8px; background: rgba(244,241,234,0.1); border-radius: 4px; cursor: pointer; }
+  .ladder-fill { position: absolute; top:0; left:0; height:100%; border-radius: 4px; transition: width 0.4s ease; }
+  .badge { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; text-align:center; }
+  .badge.Safe { background: rgba(95,167,119,0.18); color: var(--safe); }
+  .badge.Moderate { background: rgba(224,169,62,0.18); color: var(--moderate); }
+  .badge.Ambitious { background: rgba(217,105,79,0.18); color: var(--ambitious); }
+  .explain-btn { font-size: 12.5px; background: none; border: 1px solid var(--line); color: var(--paper); opacity:0.7; padding: 5px 10px; border-radius: 6px; cursor: pointer; margin-top:8px; transition: opacity 0.1s; }
+  .explain-btn:hover { opacity: 1; }
+  .explain-text { font-size: 13.5px; margin-top: 8px; opacity: 0.85; line-height: 1.5; font-style: italic; }
+  .source-tag { font-size: 10.5px; font-weight: 600; letter-spacing: 0.03em; margin-left: 6px; padding: 2px 6px; border-radius: 4px; }
+  .source-tag.real { background: rgba(95,167,119,0.18); color: var(--safe); }
+  .source-tag.estimated { background: rgba(232,163,61,0.12); color: var(--moderate); opacity: 0.85; }
+
+  /* Tooltip */
+  .tooltip-wrap { position: relative; display: inline-block; width: 100%; }
+  .tooltip-box {
+    display: none; position: absolute; bottom: 18px; left: 0;
+    background: #0d1a2e; border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 14px; font-size: 12px; white-space: nowrap; z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .tooltip-wrap:hover .tooltip-box { display: block; }
+  .tooltip-row { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 3px; }
+  .tooltip-row:last-child { margin-bottom: 0; }
+  .tooltip-label { opacity: 0.6; }
+  .tooltip-val { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+
+  /* Compare checkbox */
+  .cmp-check { width: 18px; height: 18px; accent-color: var(--gold); cursor: pointer; }
+  .compare-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--ink-soft); border-top: 1px solid var(--gold);
+    padding: 14px 32px; display: flex; align-items: center; gap: 16px;
+    z-index: 200; font-size: 14px;
+  }
+  .compare-bar .pills { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
+  .compare-pill {
+    background: rgba(232,163,61,0.15); border: 1px solid var(--gold); color: var(--gold);
+    border-radius: 999px; padding: 4px 12px; font-size: 12.5px; display: flex; align-items: center; gap: 6px;
+  }
+  .compare-pill button { background: none; border: none; color: var(--gold); cursor: pointer; font-size: 14px; padding: 0; line-height: 1; }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 300;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal {
+    background: var(--ink-soft); border: 1px solid var(--line); border-radius: 16px;
+    max-width: 960px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 32px;
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .modal-close { background: none; border: 1px solid var(--line); color: var(--paper); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .cmp-table th { text-align: left; padding: 10px 14px; background: rgba(244,241,234,0.05); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.6; border-bottom: 1px solid var(--line); }
+  .cmp-table td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp-table tr:last-child td { border-bottom: none; }
+  .cmp-table .row-label { opacity: 0.55; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .cmp-best { color: var(--safe); font-weight: 700; }
+
+  /* Dashboard */
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  .dash-card h3 { font-size: 15px; margin-bottom: 14px; }
+  canvas { max-height: 260px; }
+
+  /* Ask */
+  .ask-row { display: flex; gap: 10px; margin-top: 18px; }
+  .ask-row input { flex: 1; }
+  .ask-answer { margin-top: 16px; padding: 16px; background: var(--ink); border-radius: 10px; font-size: 14px; line-height: 1.6; }
+
+  /* Results toolbar */
+  .results-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .results-count { font-size: 13px; opacity: 0.6; }
+
+  /* Website link */
+  .website-link {
+    display: inline-block; margin-top: 6px; font-size: 12px; color: var(--gold);
+    text-decoration: none; border: 1px solid rgba(232,163,61,0.35); border-radius: 5px;
+    padding: 3px 9px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.02em; transition: background 0.1s;
+  }
+  .website-link:hover { background: rgba(232,163,61,0.12); }
+
+  /* Stat pills on card */
+  .stat-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .stat-pill { font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: rgba(244,241,234,0.07); font-family: 'IBM Plex Mono', monospace; }
+
+  footer { margin-top: 50px; font-size: 12px; opacity: 0.4; text-align: center; }
+
+  @media (max-width: 680px) {
+    .grid2, .grid4 { grid-template-columns: 1fr; }
+    .ladder-item { grid-template-columns: 24px 1fr 80px; }
+    .ladder-item > div:nth-child(3) { display: none; }
+    .dash-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const { useState, useEffect, useRef, createElement: h } = React;
+const API = "http://127.0.0.1:8123";
+
+// ─── Chip ────────────────────────────────────────────────────────────────────
+function Chip({ label, active, onClick }) {
+  return h("div", { className: "chip" + (active ? " on" : ""), onClick }, label);
+}
+
+// ─── CompareModal ─────────────────────────────────────────────────────────────
+function CompareModal({ selected, onClose }) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch(API + "/compare", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ colleges: selected.map(r => ({ college: r.college, course: r.course })) }),
+    })
+      .then(r => r.json())
+      .then(d => { setData(d.results); setLoading(false); })
+      .catch(() => setLoading(false));
+  }, []);
+
+  const ROWS = [
+    ["Course type",      r => r.course_type],
+    ["City",             r => r.city],
+    ["Fees / year",      r => r.fees_per_year ? "₹" + Number(r.fees_per_year).toLocaleString("en-IN") : "—"],
+    ["Placement %",      r => r.placement_pct ? r.placement_pct + "%" : "—"],
+    ["Avg package",      r => r.avg_placement_lpa ? r.avg_placement_lpa + " LPA" : "—"],
+    ["NIRF rank",        r => r.nirf_rank || "Unranked"],
+    ["Rating",           r => r.rating ? "★ " + r.rating : "—"],
+    ["Entry exam",       r => r.entry_exam || "—"],
+    ["GM cutoff 2025",   r => r.cutoffs?.GM?.cutoff_score ? r.cutoffs.GM.cutoff_score + " (" + r.cutoffs.GM.cutoff_type + ")" : "—"],
+    ["OBC cutoff 2025",  r => r.cutoffs?.OBC?.cutoff_score ? r.cutoffs.OBC.cutoff_score + " (" + r.cutoffs.OBC.cutoff_type + ")" : "—"],
+    ["Website",          r => r.website ? h("a", { href: r.website, target: "_blank", rel: "noopener noreferrer", className: "website-link" }, "🌐 Visit") : "—"],
+  ];
+
+  // Compute best values for numeric fields
+  function isBest(rowLabel, val, allVals) {
+    const nums = allVals.map(v => parseFloat(String(v).replace(/[^0-9.]/g, ""))).filter(n => !isNaN(n));
+    if (nums.length < 2) return false;
+    const n = parseFloat(String(val).replace(/[^0-9.]/g, ""));
+    if (isNaN(n)) return false;
+    if (rowLabel === "Fees / year" || rowLabel === "GM cutoff 2025" || rowLabel === "OBC cutoff 2025") return n === Math.min(...nums);
+    if (rowLabel === "Placement %" || rowLabel === "Avg package" || rowLabel === "Rating") return n === Math.max(...nums);
+    if (rowLabel === "NIRF rank") return n === Math.min(...nums);
+    return false;
+  }
+
+  return h("div", { className: "modal-overlay", onClick: e => e.target.className === "modal-overlay" && onClose() },
+    h("div", { className: "modal" },
+      h("div", { className: "modal-header" },
+        h("h2", { style: { fontSize: 20 } }, "Side-by-side Comparison"),
+        h("button", { className: "modal-close", onClick: onClose }, "✕ Close")
+      ),
+      loading
+        ? h("p", { style: { opacity: 0.6 } }, "Loading comparison…")
+        : !data
+          ? h("p", { style: { opacity: 0.6 } }, "Could not load data.")
+          : h("table", { className: "cmp-table" },
+              h("thead", null,
+                h("tr", null,
+                  h("th", null, ""),
+                  ...data.map((r, i) => h("th", { key: i }, r.college + " — " + r.course))
+                )
+              ),
+              h("tbody", null,
+                ROWS.map(([label, fn]) => {
+                  const vals = data.map(fn);
+                  return h("tr", { key: label },
+                    h("td", { className: "row-label" }, label),
+                    ...data.map((r, i) => {
+                      const val = fn(r);
+                      const best = isBest(label, val, vals);
+                      return h("td", { key: i, className: best ? "cmp-best" : "" }, val);
+                    })
+                  );
+                })
+              )
+            )
+    )
+  );
+}
+
+// ─── RecommendTab ─────────────────────────────────────────────────────────────
+function RecommendTab() {
+  const [marksPct, setMarksPct]   = useState("85");
+  const [stream, setStream]       = useState("PCM");
+  const [category, setCategory]   = useState("GM");
+  const [area, setArea]           = useState("Urban");
+  const [city, setCity]           = useState("Anywhere");
+  const [interests, setInterests] = useState([]);
+  const [budget, setBudget]       = useState("");
+  const [topN, setTopN]           = useState("12");
+  const [results, setResults]     = useState(null);
+  const [loading, setLoading]     = useState(false);
+  const [explaining, setExplaining]   = useState({});
+  const [explanations, setExplanations] = useState({});
+  const [cities, setCities]       = useState(["Anywhere"]);
+  const [selected, setSelected]   = useState([]);   // for compare
+  const [showCompare, setShowCompare] = useState(false);
+
+  useEffect(() => {
+    fetch(API + "/meta").then(r => r.json())
+      .then(d => setCities(["Anywhere", ...d.cities]))
+      .catch(() => {});
+  }, []);
+
+  const INTEREST_OPTIONS = [
+    ["coding",        "💻 Coding / Software"],
+    ["ai_ml",         "🤖 AI & ML"],
+    ["data",          "📊 Data & Analytics"],
+    ["electronics",   "📡 Electronics"],
+    ["hardware",      "🔌 Hardware"],
+    ["mechanical",    "⚙️ Mechanical"],
+    ["core_engg",     "🏗️ Core Engineering"],
+    ["civil",         "🏛️ Civil"],
+    ["design",        "🎨 Architecture / Design"],
+    ["business_tech", "📈 Business + Tech"],
+    ["medicine",      "🩺 Medicine / Health"],
+    ["nursing",       "💉 Nursing"],
+    ["pharmacy",      "💊 Pharmacy"],
+    ["law",           "⚖️ Law"],
+    ["business",      "🏢 Business / Commerce"],
+    ["finance",       "💰 Finance"],
+    ["science",       "🔬 Science"],
+    ["biotech",       "🧬 Biotech"],
+    ["arts_media",    "🎭 Arts & Media"],
+    ["psychology",    "🧠 Psychology"],
+    ["economics",     "📉 Economics"],
+  ];
+
+  function toggleInterest(key) {
+    setInterests(prev => prev.includes(key) ? prev.filter(i => i !== key) : [...prev, key]);
+  }
+
+  function toggleSelect(r) {
+    setSelected(prev => {
+      const key = r.college + "||" + r.course;
+      if (prev.find(x => x.college + "||" + x.course === key)) {
+        return prev.filter(x => x.college + "||" + x.course !== key);
+      }
+      if (prev.length >= 4) return prev;
+      return [...prev, r];
+    });
+  }
+
+  function isSelected(r) {
+    return !!selected.find(x => x.college === r.college && x.course === r.course);
+  }
+
+  async function submit() {
+    const marks = parseFloat(marksPct);
+    if (isNaN(marks) || marks < 0 || marks > 100) { alert("Enter marks between 0 and 100"); return; }
+    setLoading(true); setResults(null); setExplanations({}); setSelected([]);
+    try {
+      const res = await fetch(API + "/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          marks_pct: marks,
+          stream,
+          category,
+          area,
+          city,
+          interests,
+          top_n: parseInt(topN) || 12,
+          budget: budget ? Number(budget) : null,
+        }),
+      });
+      const data = await res.json();
+      setResults(data.results || []);
+    } catch (e) { setResults([]); }
+    setLoading(false);
+  }
+
+  async function getExplanation(idx, rec) {
+    setExplaining(prev => ({ ...prev, [idx]: true }));
+    try {
+      const res = await fetch(API + "/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ marks_pct: parseFloat(marksPct), recommendation: rec }),
+      });
+      const data = await res.json();
+      setExplanations(prev => ({ ...prev, [idx]: data.explanation }));
+    } catch (e) {
+      setExplanations(prev => ({ ...prev, [idx]: "Couldn't reach the explanation service." }));
+    }
+    setExplaining(prev => ({ ...prev, [idx]: false }));
+  }
+
+  function exportCSV() {
+    if (!results || results.length === 0) return;
+    const cols = ["college","course","course_type","city","bucket","fit_score","fees_per_year","placement_pct","avg_placement_lpa","nirf_rank","entry_exam","cutoff_score","cutoff_type","website"];
+    const header = cols.join(",");
+    const rows = results.map(r => cols.map(c => {
+      const v = r[c] == null ? "" : String(r[c]);
+      return v.includes(",") ? '"' + v + '"' : v;
+    }).join(","));
+    const csv = [header, ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "college-compass-results.csv";
+    a.click();
+  }
+
+  const bucketColor = { Safe: "var(--safe)", Moderate: "var(--moderate)", Ambitious: "var(--ambitious)" };
+
+  return h("div", null,
+    // ── Form ──
+    h("div", { className: "card" },
+      h("div", { className: "grid4" },
+        h("div", null,
+          h("label", null, "12th Marks %"),
+          h("input", { type: "number", min: 0, max: 100, step: 0.1, placeholder: "e.g. 85.5", value: marksPct, onChange: e => setMarksPct(e.target.value) })
+        ),
+        h("div", null,
+          h("label", null, "Stream"),
+          h("select", { value: stream, onChange: e => setStream(e.target.value) },
+            h("option", { value: "PCM" }, "PCM (Physics, Chemistry, Maths)"),
+            h("option", { value: "PCB" }, "PCB (Physics, Chemistry, Biology)"),
+            h("option", { value: "Commerce" }, "Commerce"),
+            h("option", { value: "Arts" }, "Arts / Humanities")
+          )
+        ),
+        h("div", null,
+          h("label", null, "Category"),
+          h("select", { value: category, onChange: e => setCategory(e.target.value) },
+            h("option", { value: "GM" }, "GM (General)"),
+            h("option", { value: "OBC" }, "OBC"),
+            h("option", { value: "SC" }, "SC"),
+            h("option", { value: "ST" }, "ST")
+          )
+        ),
+        h("div", null,
+          h("label", null, "Area"),
+          h("select", { value: area, onChange: e => setArea(e.target.value) },
+            h("option", { value: "Urban" }, "Urban"),
+            h("option", { value: "Rural" }, "Rural")
+          )
+        )
+      ),
+      h("div", { className: "grid2", style: { marginTop: 16 } },
+        h("div", null,
+          h("label", null, "Preferred city"),
+          h("select", { value: city, onChange: e => setCity(e.target.value) },
+            cities.map(c => h("option", { key: c, value: c }, c))
+          )
+        ),
+        h("div", null,
+          h("label", null, "Max budget (fees/year ₹) — blank = no limit"),
+          h("input", { type: "number", min: 1, placeholder: "e.g. 200000", value: budget, onChange: e => setBudget(e.target.value) })
+        )
+      ),
+      h("div", { style: { marginTop: 16 } },
+        h("label", null, "Interests (select all that apply)"),
+        h("div", { className: "chips" },
+          INTEREST_OPTIONS.map(([key, label]) =>
+            h(Chip, { key, label, active: interests.includes(key), onClick: () => toggleInterest(key) })
+          )
+        )
+      ),
+      h("div", { className: "submit-row" },
+        h("button", { className: "primary", onClick: submit, disabled: loading },
+          loading ? "Matching…" : "Find my colleges"
+        ),
+        h("div", null,
+          h("label", { style: { display: "inline", marginRight: 8 } }, "Show top"),
+          h("select", { value: topN, onChange: e => setTopN(e.target.value), style: { width: "auto", padding: "8px 10px", fontSize: 13 } },
+            ["6","8","10","12","15","20"].map(n => h("option", { key: n, value: n }, n))
+          )
+        ),
+        results && results.length > 0 && h("button", { className: "secondary", onClick: exportCSV }, "⬇ Export CSV")
+      )
+    ),
+
+    // ── Results ──
+    results && h("div", { className: "card ladder-wrap" },
+      results.length === 0
+        ? h("p", { style: { opacity: 0.6 } }, "No matches — try widening your city/budget/stream or lowering marks threshold.")
+        : h("div", null,
+            h("div", { className: "results-toolbar" },
+              h("span", { className: "results-count" }, results.length + " matches · tick up to 4 to compare"),
+              selected.length >= 2 && h("button", { className: "secondary", onClick: () => setShowCompare(true) },
+                "⚖ Compare " + selected.length + " colleges"
+              )
+            ),
+            results.map((r, idx) =>
+              h("div", { key: idx },
+                h("div", { className: "ladder-item" },
+                  // Compare checkbox
+                  h("input", {
+                    type: "checkbox", className: "cmp-check",
+                    checked: isSelected(r),
+                    onChange: () => toggleSelect(r),
+                    title: isSelected(r) ? "Remove from compare" : selected.length >= 4 ? "Max 4 selected" : "Add to compare",
+                    disabled: !isSelected(r) && selected.length >= 4,
+                  }),
+                  // College info
+                  h("div", null,
+                    h("div", { className: "ladder-college" }, r.college),
+                    h("div", { className: "ladder-sub" },
+                      r.course + " · " + r.city + " · " + r.entry_exam,
+                      h("span", { className: "source-tag " + (r.data_source === "real" ? "real" : "estimated") },
+                        r.data_source === "real" ? "✓ real" : "~ est."
+                      )
+                    ),
+                    h("div", { className: "stat-row" },
+                      r.fees_per_year && h("span", { className: "stat-pill" }, "₹" + Number(r.fees_per_year).toLocaleString("en-IN") + "/yr"),
+                      r.placement_pct && h("span", { className: "stat-pill" }, r.placement_pct + "% placed"),
+                      r.avg_placement_lpa && h("span", { className: "stat-pill" }, r.avg_placement_lpa + " LPA"),
+                      r.nirf_rank && h("span", { className: "stat-pill" }, "NIRF #" + r.nirf_rank),
+                    ),
+                    r.website && h("a", { href: r.website, target: "_blank", rel: "noopener noreferrer", className: "website-link" }, "🌐 Visit website")
+                  ),
+                  // Fit bar with tooltip
+                  h("div", null,
+                    h("div", { className: "tooltip-wrap" },
+                      h("div", { className: "ladder-track" },
+                        h("div", { className: "ladder-fill", style: { width: (r.fit_score * 100) + "%", background: bucketColor[r.bucket] } })
+                      ),
+                      h("div", { className: "tooltip-box" },
+                        h("div", { className: "tooltip-row" }, h("span", { className: "tooltip-label" }, "Eligibility"), h("span", { className: "tooltip-val" }, r.score_breakdown?.eligibility ?? "—")),
+                        h("div", { className: "tooltip-row" }, h("span", { className: "tooltip-label" }, "Interest"), h("span", { className: "tooltip-val" }, r.score_breakdown?.interest ?? "—")),
+                        h("div", { className: "tooltip-row" }, h("span", { className: "tooltip-label" }, "Value"), h("span", { className: "tooltip-val" }, r.score_breakdown?.value ?? "—")),
+                        h("div", { className: "tooltip-row" }, h("span", { className: "tooltip-label" }, "Location"), h("span", { className: "tooltip-val" }, r.score_breakdown?.location ?? "—")),
+                      )
+                    ),
+                    h("div", { style: { fontSize: 11.5, marginTop: 5, opacity: 0.5 }, className: "mono" }, "fit " + r.fit_score)
+                  ),
+                  // Bucket badge
+                  h("div", { className: "badge " + r.bucket }, r.bucket)
+                ),
+                // Explain row
+                h("div", { style: { paddingLeft: 38, paddingBottom: 14 } },
+                  !explanations[idx] && h("button", {
+                    className: "explain-btn",
+                    onClick: () => getExplanation(idx, r),
+                    disabled: explaining[idx],
+                  }, explaining[idx] ? "Thinking…" : "Why this college?"),
+                  explanations[idx] && h("div", { className: "explain-text" }, explanations[idx])
+                )
+              )
+            )
+          )
+    ),
+
+    // ── Compare sticky bar ──
+    selected.length > 0 && h("div", { className: "compare-bar" },
+      h("span", { style: { opacity: 0.6, fontSize: 12, whiteSpace: "nowrap" } }, "Compare:"),
+      h("div", { className: "pills" },
+        selected.map(r =>
+          h("div", { key: r.college + r.course, className: "compare-pill" },
+            r.college + " — " + r.course,
+            h("button", { onClick: () => toggleSelect(r) }, "×")
+          )
+        )
+      ),
+      selected.length >= 2 && h("button", { className: "primary", style: { whiteSpace: "nowrap" }, onClick: () => setShowCompare(true) },
+        "⚖ Compare"
+      ),
+      h("button", { className: "secondary", onClick: () => setSelected([]) }, "Clear")
+    ),
+
+    // ── Compare Modal ──
+    showCompare && h(CompareModal, { selected, onClose: () => setShowCompare(false) })
+  );
+}
+
+// ─── DashboardTab ─────────────────────────────────────────────────────────────
+function DashboardTab() {
+  const feesRef = useRef(null), placRef = useRef(null), countRef = useRef(null);
+  const feesChart = useRef(null), placChart = useRef(null), countChart = useRef(null);
+  const [error, setError] = useState(null);
+
+  const CHART_OPTS = {
+    responsive: true,
+    plugins: { legend: { labels: { color: "#F4F1EA", font: { size: 12 } } } },
+    scales: {
+      x: { ticks: { color: "#F4F1EA", font: { size: 11 } }, grid: { color: "rgba(244,241,234,0.07)" } },
+      y: { ticks: { color: "#F4F1EA", font: { size: 11 } }, grid: { color: "rgba(244,241,234,0.07)" } },
+    },
+  };
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const [fees, plac, count] = await Promise.all([
+          fetch(API + "/analytics/fees-by-stream").then(r => r.json()),
+          fetch(API + "/analytics/placement-by-stream").then(r => r.json()),
+          fetch(API + "/analytics/colleges-by-stream").then(r => r.json()),
+        ]);
+
+        if (feesChart.current) feesChart.current.destroy();
+        feesChart.current = new Chart(feesRef.current, {
+          type: "bar",
+          data: {
+            labels: fees.map(d => d.course_type),
+            datasets: [{
+              label: "Avg Fees / Year (₹)",
+              data: fees.map(d => d.avg_fees),
+              backgroundColor: "rgba(232,163,61,0.75)",
+              borderColor: "#E8A33D",
+              borderWidth: 1,
+              borderRadius: 5,
+            }],
+          },
+          options: { ...CHART_OPTS, plugins: { ...CHART_OPTS.plugins, tooltip: { callbacks: {
+            label: ctx => "₹" + Number(ctx.parsed.y).toLocaleString("en-IN"),
+          }}}},
+        });
+
+        if (placChart.current) placChart.current.destroy();
+        placChart.current = new Chart(placRef.current, {
+          type: "bar",
+          data: {
+            labels: plac.map(d => d.course_type),
+            datasets: [{
+              label: "Avg Placement %",
+              data: plac.map(d => d.avg_placement_pct),
+              backgroundColor: "rgba(95,167,119,0.75)",
+              borderColor: "#5FA777",
+              borderWidth: 1,
+              borderRadius: 5,
+            }],
+          },
+          options: { ...CHART_OPTS, scales: { ...CHART_OPTS.scales, y: { ...CHART_OPTS.scales.y, max: 100 } } },
+        });
+
+        if (countChart.current) countChart.current.destroy();
+        countChart.current = new Chart(countRef.current, {
+          type: "doughnut",
+          data: {
+            labels: count.map(d => d.course_type),
+            datasets: [{
+              data: count.map(d => d.college_count),
+              backgroundColor: ["#E8A33D","#5FA777","#D9694F","#6B8FC4","#A77FE8","#E87F7F","#7FC4A7","#C4A77F","#7F9DC4","#C4C47F","#C47FC4"],
+              borderWidth: 0,
+            }],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "right", labels: { color: "#F4F1EA", font: { size: 11 }, boxWidth: 14 } } },
+          },
+        });
+      } catch (e) {
+        setError("Could not load analytics — make sure the backend is running at " + API);
+      }
+    }
+    load();
+    return () => {
+      if (feesChart.current) feesChart.current.destroy();
+      if (placChart.current) placChart.current.destroy();
+      if (countChart.current) countChart.current.destroy();
+    };
+  }, []);
+
+  if (error) return h("div", { className: "card" }, h("p", { style: { color: "var(--ambitious)" } }, error));
+
+  return h("div", null,
+    h("div", { className: "dash-grid" },
+      h("div", { className: "card dash-card" },
+        h("h3", null, "Average Fees by Course Type"),
+        h("canvas", { ref: feesRef })
+      ),
+      h("div", { className: "card dash-card" },
+        h("h3", null, "Average Placement % by Course Type"),
+        h("canvas", { ref: placRef })
+      ),
+      h("div", { className: "card dash-card", style: { gridColumn: "1 / -1" } },
+        h("h3", null, "Colleges in Database by Stream"),
+        h("div", { style: { maxWidth: 500, margin: "0 auto" } },
+          h("canvas", { ref: countRef })
+        )
+      )
+    )
+  );
+}
+
+// ─── AskTab ──────────────────────────────────────────────────────────────────
+function AskTab() {
+  const [q, setQ]           = useState("");
+  const [answer, setAnswer] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const SUGGESTIONS = [
+    "Show me medical colleges",
+    "Best placement colleges",
+    "Cheapest engineering colleges",
+    "Law colleges in Bengaluru",
+    "Engineering cutoffs for OBC",
+  ];
+
+  async function ask(question) {
+    const text = question || q;
+    if (!text.trim()) return;
+    setLoading(true); setAnswer(null);
+    try {
+      const res = await fetch(API + "/ask", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: text }),
+      });
+      const data = await res.json();
+      setAnswer(data);
+    } catch (e) {
+      setAnswer({ answer: "Could not reach the backend. Make sure it is running.", data: [] });
+    }
+    setLoading(false);
+  }
+
+  return h("div", { className: "card" },
+    h("h3", { style: { fontSize: 17, marginBottom: 12 } }, "Ask about the dataset"),
+    h("div", { className: "chips", style: { marginBottom: 14 } },
+      SUGGESTIONS.map(s => h("div", { key: s, className: "chip", onClick: () => { setQ(s); ask(s); } }, s))
+    ),
+    h("div", { className: "ask-row" },
+      h("input", {
+        type: "text", placeholder: "e.g. which colleges have the best placements?",
+        value: q, onChange: e => setQ(e.target.value),
+        onKeyDown: e => e.key === "Enter" && ask(),
+      }),
+      h("button", { className: "primary", onClick: () => ask(), disabled: loading }, loading ? "…" : "Ask")
+    ),
+    answer && h("div", { className: "ask-answer" },
+      h("div", { style: { marginBottom: answer.data?.length ? 12 : 0 } }, answer.answer),
+      answer.data && answer.data.length > 0 && h("div", { style: { overflowX: "auto" } },
+        h("table", { style: { width: "100%", fontSize: 12.5, borderCollapse: "collapse" } },
+          h("thead", null,
+            h("tr", { style: { background: "rgba(244,241,234,0.08)" } },
+              Object.keys(answer.data[0]).map(k =>
+                h("th", { key: k, style: { padding: "6px 8px", textAlign: "left", borderBottom: "1px solid var(--line)", opacity: 0.7, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em" }, className: "mono" }, k)
+              )
+            )
+          ),
+          h("tbody", null,
+            answer.data.map((row, i) =>
+              h("tr", { key: i, style: { borderTop: "1px solid var(--line)" } },
+                Object.entries(row).map(([k, v]) =>
+                  h("td", { key: k, style: { padding: "6px 8px" }, className: "mono" }, String(v ?? ""))
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  );
+}
+
+// ─── App ─────────────────────────────────────────────────────────────────────
+function App() {
+  const [tab, setTab] = useState("recommend");
+  return h("div", { className: "shell" },
+    h("header", null,
+      h("div", null,
+        h("h1", null, "CollegeCompass"),
+        h("div", { style: { fontSize: 12, opacity: 0.5, marginTop: 4, letterSpacing: "0.04em", textTransform: "uppercase" } }, "All Streams · After 12th · Karnataka & Beyond")
+      ),
+      h("div", { className: "tag" }, "Powered by FastAPI")
+    ),
+    h("nav", null,
+      h("button", { className: tab === "recommend" ? "active" : "", onClick: () => setTab("recommend") }, "🎓 Find Colleges"),
+      h("button", { className: tab === "dashboard" ? "active" : "", onClick: () => setTab("dashboard") }, "📊 Dashboard"),
+      h("button", { className: tab === "ask"       ? "active" : "", onClick: () => setTab("ask") },       "💬 Ask the Data")
+    ),
+    tab === "recommend" && h(RecommendTab),
+    tab === "dashboard" && h(DashboardTab),
+    tab === "ask"       && h(AskTab),
+    h("footer", null,
+      "Cutoff and college data: mix of real anchor points and labeled estimates — not official figures. ",
+      "Backend: FastAPI · localhost:8123"
+    )
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>

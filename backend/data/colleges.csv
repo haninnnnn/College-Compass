@@ -1,0 +1,92 @@
+college,city,course_type,course,entry_exam,fees_per_year,avg_placement_lpa,placement_pct,nirf_rank,rating,stream_required,website
+RV College of Engineering,Bengaluru,Engineering,B.E. CSE,KCET/COMEDK,250000,12.5,92,56,9.2,PCM,https://www.rvce.edu.in
+M S Ramaiah Institute of Technology,Bengaluru,Engineering,B.E. CSE,KCET/COMEDK,240000,11.8,90,63,9.0,PCM,https://www.msrit.edu
+PES University,Bengaluru,Engineering,B.E. CSE,COMEDK/PESSAT,480000,13.2,88,79,9.1,PCM,https://pes.edu
+BMS College of Engineering,Bengaluru,Engineering,B.E. CSE,KCET/COMEDK,230000,11.0,89,92,8.9,PCM,https://www.bmsce.ac.in
+Dayananda Sagar College of Engineering,Bengaluru,Engineering,B.E. CSE,KCET/COMEDK,210000,8.5,78,,8.2,PCM,https://www.dsce.edu.in
+JSS Science and Technology University,Mysuru,Engineering,B.E. CSE,KCET/COMEDK,190000,8.0,80,96,8.3,PCM,https://www.jssstuniv.in
+Siddaganga Institute of Technology,Tumakuru,Engineering,B.E. CSE,KCET/COMEDK,170000,7.8,82,,8.4,PCM,https://www.sit.ac.in
+KLE Technological University,Hubballi,Engineering,B.E. CSE,KCET/COMEDK,210000,7.6,79,,8.0,PCM,https://www.kletech.ac.in
+Nitte Meenakshi Institute of Technology,Bengaluru,Engineering,B.E. ECE,KCET/COMEDK,200000,7.5,76,,7.9,PCM,https://www.nmit.ac.in
+RNS Institute of Technology,Bengaluru,Engineering,B.E. Mechanical,KCET/COMEDK,195000,7.2,75,,7.8,PCM,https://www.rnsit.ac.in
+BNM Institute of Technology,Bengaluru,Engineering,B.E. Civil,KCET/COMEDK,205000,7.0,74,,7.7,PCM,https://www.bnmit.org
+Reva University,Bengaluru,Engineering,B.E. AI&DS,COMEDK/REVASAT,260000,7.0,74,,7.5,PCM,https://reva.edu.in
+Malnad College of Engineering,Hassan,Engineering,B.E. ECE,KCET/COMEDK,130000,4.7,60,,6.5,PCM,https://www.mcehassan.ac.in
+New Horizon College of Engineering,Bengaluru,Engineering,B.E. ISE,KCET/COMEDK,160000,5.4,64,,6.7,PCM,https://newhorizonindia.edu
+Manipal Institute of Technology,Manipal,Engineering,B.Tech CSE,MET/JEE,380000,14.0,91,53,9.3,PCM,https://manipal.edu/mit.html
+BMS College of Engineering,Bengaluru,Engineering,B.E. AI&ML,KCET/COMEDK,230000,10.5,86,,8.7,PCM,https://www.bmsce.ac.in
+Dayananda Sagar College of Engineering,Bengaluru,Engineering,B.E. Mechanical,KCET/COMEDK,200000,7.0,70,,7.8,PCM,https://www.dsce.edu.in
+Kasturba Medical College,Mangaluru,Medical,MBBS,NEET,750000,,,1,9.8,PCB,https://manipal.edu/kmc-mangalore.html
+M S Ramaiah Medical College,Bengaluru,Medical,MBBS,NEET,650000,,,36,9.2,PCB,https://www.msrmc.ac.in
+JSS Medical College,Mysuru,Medical,MBBS,NEET,600000,,,58,8.9,PCB,https://jssuni.edu.in
+St. John's Medical College,Bengaluru,Medical,MBBS,NEET,700000,,,29,9.1,PCB,https://www.stjohns.in
+Vydehi Institute of Medical Sciences,Bengaluru,Medical,MBBS,NEET,500000,,,81,8.5,PCB,https://www.vydehi.edu.in
+Sapthagiri Institute of Medical Sciences,Bengaluru,Medical,MBBS,NEET,480000,,,87,8.3,PCB,https://www.sapthagiriims.edu.in
+Kidwai Memorial Institute of Oncology,Bengaluru,Medical,MBBS,NEET,80000,,,42,9.0,PCB,https://www.kidwai.kar.nic.in
+Bangalore Medical College and RI,Bengaluru,Medical,MBBS,NEET,100000,,,25,9.3,PCB,https://www.bmcri.org
+Kasturba Medical College,Mangaluru,Medical,BDS,NEET,350000,,,1,9.0,PCB,https://manipal.edu/kmc-mangalore.html
+JSS Dental College,Mysuru,Medical,BDS,NEET,280000,,,22,8.8,PCB,https://jssuni.edu.in
+Rajiv Gandhi University of Health Sciences,Bengaluru,Medical,BDS,NEET,300000,,,30,8.6,PCB,https://www.rguhs.ac.in
+Manipal College of Pharmaceutical Sciences,Manipal,Pharmacy,B.Pharm,NEET/State CET,160000,5.2,72,4,8.7,PCB,https://manipal.edu/mcops.html
+JSS College of Pharmacy,Mysuru,Pharmacy,B.Pharm,NEET/State CET,140000,4.8,68,5,8.5,PCB,https://jssuni.edu.in
+Srinivas College of Pharmacy,Mangaluru,Pharmacy,B.Pharm,State CET,100000,4.0,60,,7.8,PCB,https://www.srinivasgroup.com
+Al-Ameen College of Pharmacy,Bengaluru,Pharmacy,B.Pharm,State CET,110000,4.2,62,,7.9,PCB,https://www.alameen.org
+REVA University Pharmacy,Bengaluru,Pharmacy,B.Pharm,REVASAT,120000,4.5,65,,7.7,PCB/PCM,https://reva.edu.in
+KLE College of Pharmacy,Belagavi,Pharmacy,B.Pharm,State CET,95000,3.9,58,,7.6,PCB,https://www.kleuniversity.edu.in
+National Law School of India University,Bengaluru,Law,B.A. LL.B,CLAT,180000,12.0,88,1,9.7,Any,https://www.nls.ac.in
+Karnataka State Law University,Hubballi,Law,B.A. LL.B,KLEAT,60000,5.5,65,,7.8,Any,https://www.kslu.ac.in
+Christ University,Bengaluru,Law,B.A. LL.B,CUET/Merit,220000,9.0,80,,8.5,Any,https://www.christuniversity.in
+Symbiosis Law School,Bengaluru,Law,B.A. LL.B,SLAT,350000,10.5,82,16,8.8,Any,https://www.symbiosis.ac.in/slsbengaluru
+Dayananda Sagar University Law,Bengaluru,Law,B.B.A. LL.B,Merit,200000,7.0,70,,8.0,Any,https://www.dsu.edu.in
+JSS Law College,Mysuru,Law,B.A. LL.B,KLEAT,55000,5.0,60,,7.5,Any,https://jssuni.edu.in
+Manipal University Law School,Manipal,Law,B.A. LL.B,MET/Merit,280000,9.5,78,,8.4,Any,https://manipal.edu/mu.html
+College of Nursing NIMHANS,Bengaluru,Nursing,B.Sc Nursing,NEET/State CET,80000,3.5,85,,8.8,PCB,https://www.nimhans.ac.in
+Manipal College of Nursing,Manipal,Nursing,B.Sc Nursing,MET/State CET,150000,4.0,88,,8.5,PCB,https://manipal.edu/mcon.html
+JSS College of Nursing,Mysuru,Nursing,B.Sc Nursing,State CET,90000,3.6,82,,8.2,PCB,https://jssuni.edu.in
+Srinivas College of Nursing,Mangaluru,Nursing,B.Sc Nursing,State CET,75000,3.2,78,,7.9,PCB,https://www.srinivasgroup.com
+KLE Institute of Nursing Sciences,Belagavi,Nursing,B.Sc Nursing,State CET,70000,3.0,75,,7.7,PCB,https://www.kleuniversity.edu.in
+Bangalore Baptist Hospital School of Nursing,Bengaluru,Nursing,B.Sc Nursing,Merit,85000,3.4,80,,8.0,PCB,https://www.bbh.org.in
+St. Martha's Hospital School of Nursing,Bengaluru,Nursing,B.Sc Nursing,Merit,80000,3.3,78,,7.9,PCB,https://www.stmarthas.org
+Christ University,Bengaluru,BCA,BCA,CUET/Merit,180000,6.5,80,,8.5,PCM/Commerce,https://www.christuniversity.in
+PES University,Bengaluru,BCA,BCA,PESSAT,200000,7.0,78,,8.3,PCM/Commerce,https://pes.edu
+Bangalore University,Bengaluru,BCA,BCA,Merit,50000,4.5,65,,7.5,PCM/Commerce,https://www.bangaloreuniversity.ac.in
+Jain University,Bengaluru,BCA,BCA,JSAT/Merit,160000,6.0,74,,8.0,PCM/Commerce,https://www.jainuniversity.ac.in
+MS Ramaiah College of Arts Science and Commerce,Bengaluru,BCA,BCA,Merit,90000,5.0,68,,7.8,PCM/Commerce,https://www.msrcasc.edu.in
+REVA University,Bengaluru,BCA,BCA,REVASAT,130000,5.5,70,,7.6,PCM/Commerce,https://reva.edu.in
+Kristu Jayanti College,Bengaluru,BCA,BCA,Merit,110000,5.2,66,,7.5,PCM/Commerce,https://www.kristujayanti.com
+Christ University,Bengaluru,BSc,B.Sc Computer Science,CUET/Merit,160000,5.8,72,,8.2,PCM,https://www.christuniversity.in
+Bangalore University,Bengaluru,BSc,B.Sc Physics,Merit,40000,3.5,55,,7.5,PCM,https://www.bangaloreuniversity.ac.in
+St. Joseph's University,Bengaluru,BSc,B.Sc Chemistry,Merit/CUET,90000,4.0,60,,8.0,PCM,https://www.sjc.ac.in
+Presidency University,Bengaluru,BSc,B.Sc Biotechnology,Merit,120000,4.5,62,,7.8,PCB,https://presidencyuniversity.in
+Jain University,Bengaluru,BSc,B.Sc Data Science,JSAT/Merit,150000,6.0,70,,8.1,PCM,https://www.jainuniversity.ac.in
+Manipal Academy of Higher Education,Manipal,BSc,B.Sc Nursing (Pre-clinical),MET,130000,4.2,65,,8.0,PCB,https://manipal.edu/mahe.html
+REVA University,Bengaluru,BSc,B.Sc Computer Science,REVASAT,110000,5.0,68,,7.6,PCM,https://reva.edu.in
+Mount Carmel College,Bengaluru,BSc,B.Sc Microbiology,Merit,70000,3.8,58,,7.8,PCB,https://www.mountcarmelcollegeblr.co.in
+Christ University,Bengaluru,BBA,BBA,CUET/Merit,200000,7.5,82,,8.6,Commerce/Any,https://www.christuniversity.in
+Jain University,Bengaluru,BBA,BBA,JSAT/Merit,170000,7.0,78,,8.2,Commerce/Any,https://www.jainuniversity.ac.in
+PES University,Bengaluru,BBA,BBA,PESSAT,220000,8.0,80,,8.4,Commerce/Any,https://pes.edu
+REVA University,Bengaluru,BBA,BBA,REVASAT,140000,6.0,72,,7.8,Commerce/Any,https://reva.edu.in
+Presidency University,Bengaluru,BBA,BBA,Merit,120000,5.5,68,,7.6,Commerce/Any,https://presidencyuniversity.in
+Kristu Jayanti College,Bengaluru,BBA,BBA,Merit,130000,5.8,70,,7.7,Commerce/Any,https://www.kristujayanti.com
+Garden City University,Bengaluru,BBA,BBA,Merit,110000,5.0,65,,7.4,Commerce/Any,https://www.gardencityuniversity.in
+St. Joseph's College of Commerce,Bengaluru,BCom,B.Com (Honours),Merit/CUET,80000,5.0,70,,8.5,Commerce,https://www.sjcc.edu.in
+Christ University,Bengaluru,BCom,B.Com (Hons),CUET/Merit,170000,5.5,72,,8.3,Commerce,https://www.christuniversity.in
+Bangalore University,Bengaluru,BCom,B.Com,Merit,35000,3.5,55,,7.5,Commerce,https://www.bangaloreuniversity.ac.in
+Jain University,Bengaluru,BCom,B.Com (Finance),JSAT,140000,5.2,68,,8.0,Commerce,https://www.jainuniversity.ac.in
+MS Ramaiah College of Arts Science and Commerce,Bengaluru,BCom,B.Com,Merit,75000,4.5,65,,7.8,Commerce,https://www.msrcasc.edu.in
+Mount Carmel College,Bengaluru,BCom,B.Com,Merit,65000,4.0,62,,7.6,Commerce,https://www.mountcarmelcollegeblr.co.in
+REVA University,Bengaluru,BCom,B.Com (Analytics),REVASAT,120000,5.0,67,,7.7,Commerce,https://reva.edu.in
+Bengaluru Central University,Bengaluru,BCom,B.Com,Merit,30000,3.2,52,,7.2,Commerce,https://www.bengalurucentral.ac.in
+Christ University,Bengaluru,BA,B.A. Psychology,CUET/Merit,160000,5.0,65,,8.4,Arts/Any,https://www.christuniversity.in
+St. Joseph's University,Bengaluru,BA,B.A. English Literature,Merit/CUET,90000,4.5,60,,8.2,Arts/Any,https://www.sjc.ac.in
+Bangalore University,Bengaluru,BA,B.A. History,Merit,30000,2.5,45,,7.3,Arts/Any,https://www.bangaloreuniversity.ac.in
+Jain University,Bengaluru,BA,B.A. Journalism & Mass Comm,JSAT/Merit,150000,5.5,68,,8.0,Arts/Any,https://www.jainuniversity.ac.in
+REVA University,Bengaluru,BA,B.A. Political Science,REVASAT,100000,4.0,55,,7.5,Arts/Any,https://reva.edu.in
+Mount Carmel College,Bengaluru,BA,B.A. Sociology,Merit,60000,3.5,50,,7.6,Arts/Any,https://www.mountcarmelcollegeblr.co.in
+Kristu Jayanti College,Bengaluru,BA,B.A. Economics,Merit,110000,4.8,62,,7.7,Arts/Any,https://www.kristujayanti.com
+School of Architecture CEPT,Ahmedabad,Architecture,B.Arch,NATA/JEE,280000,8.0,78,1,9.4,PCM,https://cept.ac.in
+BMS College of Architecture,Bengaluru,Architecture,B.Arch,NATA/KCET,200000,7.5,74,,8.6,PCM,https://www.bmsca.ac.in
+MS Ramaiah School of Advanced Studies,Bengaluru,Architecture,B.Arch,NATA/KCET,220000,7.8,75,,8.4,PCM,https://www.msrsas.org
+Manipal School of Architecture,Manipal,Architecture,B.Arch,NATA/MET,250000,8.2,76,,8.5,PCM,https://manipal.edu/mit/department-faculty/department-of-architecture.html
+RV School of Architecture,Bengaluru,Architecture,B.Arch,NATA/KCET,210000,7.6,73,,8.3,PCM,https://www.rvce.edu.in
+Jain University School of Architecture,Bengaluru,Architecture,B.Arch,NATA/Merit,190000,7.0,70,,8.0,PCM,https://www.jainuniversity.ac.in
